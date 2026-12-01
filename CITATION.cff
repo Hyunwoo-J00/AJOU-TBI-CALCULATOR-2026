@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this calculator or the model specifications, please cite it as below."
+title: "AJOU TBI Prognosis Calculator"
+version: v1.0.1
+doi: 10.5281/zenodo.24708281
+license: MIT
+url: "https://hyunwoo-j00.github.io/AJOU-TBI-CALCULATOR-2026/"
+repository-code: "https://github.com/Hyunwoo-J00/AJOU-TBI-CALCULATOR-2026"
+authors:
+  - given-names: Hyunwoo
+    family-names: Jeon
+    affiliation: "Ajou University School of Medicine, Suwon, Republic of Korea"
+    orcid: "https://orcid.org/0009-0009-2755-8825"
+  - given-names: Hyungbi
+    family-names: Kang
+    affiliation: "Ajou University School of Medicine, Suwon, Republic of Korea"
+  - given-names: Eunji
+    family-names: Lee
+    affiliation: "Ajou University School of Medicine, Suwon, Republic of Korea"
+  - given-names: Jiseung
+    family-names: Yang
+    affiliation: "Department of Industrial Engineering, Ajou University, Suwon, Republic of Korea"
+  - given-names: Ana
+    family-names: Mikolic
+    affiliation: "Department of Public Health, Erasmus MC, Rotterdam, The Netherlands"
+  - given-names: Tae Hoon
+    family-names: Roh
+    affiliation: "Department of Neurosurgery, Severance Hospital, Yonsei University College of Medicine, Seoul, Republic of Korea"
+  - given-names: Namkyu
+    family-names: You
+    affiliation: "Department of Neurosurgery, Ajou University Hospital, Ajou University School of Medicine, Suwon, Republic of Korea"
+  - given-names: Se-Hyuk
+    family-names: Kim
+    affiliation: "Department of Neurosurgery, Ajou University Hospital, Ajou University School of Medicine, Suwon, Republic of Korea"
+  - name: "CENTER-TBI Participants and Investigators"

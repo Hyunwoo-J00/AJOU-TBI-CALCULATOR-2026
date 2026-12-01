@@ -1,0 +1,22 @@
+{
+  "title": "AJOU TBI Prognosis Calculator",
+  "upload_type": "software",
+  "description": "Browser-based calculator and complete model specifications (intercepts, coefficients, categorical coding, natural cubic spline knots) for the AJOU-Base and AJOU-Adapted prognostic models of 14-day mortality and 3-, 6- and 12-month unfavorable outcome (GOSE 1–4) after anatomically defined moderate-to-severe traumatic brain injury (head/neck AIS ≥3). AJOU-Adapted models were externally validated in CENTER-TBI. For research and educational use only; not intended to guide decisions for an individual patient. Live calculator: https://hyunwoo-j00.github.io/AJOU-TBI-CALCULATOR-2026/",
+  "creators": [
+    {"name": "Jeon, Hyunwoo", "affiliation": "Ajou University School of Medicine, Suwon, Republic of Korea", "orcid": "0009-0009-2755-8825"},
+    {"name": "Kang, Hyungbi", "affiliation": "Ajou University School of Medicine, Suwon, Republic of Korea"},
+    {"name": "Lee, Eunji", "affiliation": "Ajou University School of Medicine, Suwon, Republic of Korea"},
+    {"name": "Yang, Jiseung", "affiliation": "Department of Industrial Engineering, Ajou University, Suwon, Republic of Korea"},
+    {"name": "Mikolic, Ana", "affiliation": "Department of Public Health, Erasmus MC, Rotterdam, The Netherlands"},
+    {"name": "Roh, Tae Hoon", "affiliation": "Department of Neurosurgery, Severance Hospital, Yonsei University College of Medicine, Seoul, Republic of Korea"},
+    {"name": "You, Namkyu", "affiliation": "Department of Neurosurgery, Ajou University Hospital, Ajou University School of Medicine, Suwon, Republic of Korea"},
+    {"name": "Kim, Se-Hyuk", "affiliation": "Department of Neurosurgery, Ajou University Hospital, Ajou University School of Medicine, Suwon, Republic of Korea"},
+    {"name": "CENTER-TBI Participants and Investigators"}
+  ],
+  "license": "MIT",
+  "keywords": ["traumatic brain injury", "prognostic model", "clinical prediction model", "external validation", "CENTER-TBI", "calculator"],
+  "version": "v1.0.1",
+  "related_identifiers": [
+    {"identifier": "https://hyunwoo-j00.github.io/AJOU-TBI-CALCULATOR-2026/", "relation": "isDocumentedBy", "resource_type": "other"}
+  ]
+}

@@ -1,5 +1,7 @@
 # AJOU TBI Prognosis Calculator (2026)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24708281.svg)](https://doi.org/10.5281/zenodo.24708281)
+
 **Live calculator:** https://hyunwoo-j00.github.io/AJOU-TBI-CALCULATOR-2026/
 
 A browser-based calculator for the AJOU prognostic models for adults with anatomically defined moderate-to-severe traumatic brain injury (head/neck AIS ≥3) admitted within 12 hours of injury. It estimates:
@@ -51,6 +53,12 @@ node tests/test_cases.js
 
 ## Citation
 
-Jeon H, Kang H, et al. Development and external validation of prognostic models after anatomically defined moderate-to-severe traumatic brain injury. *Neurocritical Care* (under review).
+Hyunwoo Jeon, Hyungbi Kang, Eunji Lee, Jiseung Yang, Ana Mikolic, Tae Hoon Roh, Namkyu You, Se-Hyuk Kim, and the CENTER-TBI Participants and Investigators. *AJOU TBI Prognosis Calculator* (version 1.0.1). Zenodo; 2026. https://doi.org/10.5281/zenodo.24708281
 
-Version 2.0, December 2026.
+The accompanying article is under review at *Neurocritical Care*.
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24708281.svg)](https://doi.org/10.5281/zenodo.24708281)
+
+## License
+
+MIT License, © 2026 AJOU TBI Research Group, Ajou University School of Medicine. See `LICENSE`. The repository contains model parameters only; no patient-level data are included.
