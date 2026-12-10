@@ -8,4 +8,19 @@ const cases = [
 let worst = 0;
 for (const c of cases) for (const [id, p] of Object.entries(c.ref)) worst = Math.max(worst, Math.abs(predict(D.models[id], c.v).p - p));
 console.log("max |difference| vs R:", worst);
-process.exit(worst < 1e-9 ? 0 : 1);
+
+// Truncation rules: ages above 90 are used as 90; laboratory values outside a model's
+// boundary knots are used as the nearest boundary knot.
+const base = cases[0].v;
+const old = { ...base, age: 95, Platelet: 5, BUN: 200, Albumin: 5.5, CRP: 45, AST: 900, Sodium: 120, aPTT: 150, "Alk.Phosphatase": 10 };
+let ruleWorst = 0, ruleFail = 0;
+for (const [id, mod] of Object.entries(D.models)) {
+  const r = predict(mod, old);
+  const clamped = { ...old, age: 90 };
+  for (const [lab, sp] of Object.entries(mod.spl)) clamped[lab] = Math.min(Math.max(old[lab], sp.L), sp.U);
+  ruleWorst = Math.max(ruleWorst, Math.abs(r.p - predict(mod, clamped).p));
+  if (!r.clipped.some(c => c.lab === "age" && c.to === 90)) ruleFail++;
+  for (const lab of Object.keys(mod.spl)) if (!r.clipped.some(c => c.lab === lab)) ruleFail++;
+}
+console.log("max |difference| with truncation rules:", ruleWorst, "missing notes:", ruleFail);
+process.exit(worst < 1e-9 && ruleWorst === 0 && ruleFail === 0 ? 0 : 1);

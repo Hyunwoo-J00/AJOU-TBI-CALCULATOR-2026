@@ -15,7 +15,7 @@
   ],
   "license": "MIT",
   "keywords": ["traumatic brain injury", "prognostic model", "clinical prediction model", "external validation", "CENTER-TBI", "calculator"],
-  "version": "v1.0.1",
+  "version": "v1.0.2",
   "related_identifiers": [
     {"identifier": "https://hyunwoo-j00.github.io/AJOU-TBI-CALCULATOR-2026/", "relation": "isDocumentedBy", "resource_type": "other"}
   ]

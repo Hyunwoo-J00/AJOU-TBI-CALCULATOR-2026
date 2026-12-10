@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this calculator or the model specifications, please cite it as below."
 title: "AJOU TBI Prognosis Calculator"
-version: v1.0.1
+version: v1.0.2
 doi: 10.5281/zenodo.24708281
 license: MIT
 url: "https://hyunwoo-j00.github.io/AJOU-TBI-CALCULATOR-2026/"

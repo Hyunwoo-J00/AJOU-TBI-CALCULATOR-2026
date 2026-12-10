@@ -18,7 +18,7 @@ A browser-based calculator for the AJOU prognostic models for adults with anatom
 | AJOU-Adapted (primary) | Total GCS | Externally validated, without refitting, in CENTER-TBI |
 | AJOU-Base (additional) | Five-level level of consciousness + manual motor test (quadriparesis) | Internal development only |
 
-Each set has three tiers for each outcome: **Clinical**, **Clinical + CT**, and **Full** (clinical + CT + laboratory), giving 24 models in total. Laboratory predictors enter as natural cubic splines (`splines::ns`, df = 4); values outside a model's boundary knots are set to the nearest boundary knot.
+Each set has three tiers for each outcome: **Clinical**, **Clinical + CT**, and **Full** (clinical + CT + laboratory), giving 24 models in total. Age enters as a linear term; ages above 90 years are used as 90, as in model development and in external validation. Laboratory predictors enter as natural cubic splines (`splines::ns`, df = 4); values outside a model's boundary knots are set to the nearest boundary knot. The calculator shows a note whenever either rule is applied.
 
 ## How the calculator works
 
@@ -42,7 +42,7 @@ The AJOU-Adapted 14-day CT model files were exported with an `_alt` suffix; the 
 
 ## Reproducing a prediction
 
-Linear predictor: `LP = intercept + Σ coefficient × value`; probability: `1 / (1 + exp(−LP))`.
+Linear predictor: `LP = intercept + Σ coefficient × value`, with age entered as `min(age, 90)`; probability: `1 / (1 + exp(−LP))`.
 Spline terms: `ns(pmin(pmax(x, L), U), knots = c(k1, k2, k3), Boundary.knots = c(L, U))` with the knots in each `*_spline.csv` file. The workbook's `Spline_basis` sheet reproduces this basis without R (maximum difference 4×10⁻¹⁵).
 
 Run the regression test with Node.js:
@@ -53,9 +53,15 @@ node tests/test_cases.js
 
 ## Citation
 
-Hyunwoo Jeon, Hyungbi Kang, Eunji Lee, Jiseung Yang, Ana Mikolic, Tae Hoon Roh, Namkyu You, Se-Hyuk Kim, and the CENTER-TBI Participants and Investigators. *AJOU TBI Prognosis Calculator* (version 1.0.1). Zenodo; 2026. https://doi.org/10.5281/zenodo.24708281
+Hyunwoo Jeon, Hyungbi Kang, Eunji Lee, Jiseung Yang, Ana Mikolic, Tae Hoon Roh, Namkyu You, Se-Hyuk Kim, and the CENTER-TBI Participants and Investigators. *AJOU TBI Prognosis Calculator* (version 1.0.2). Zenodo; 2026. https://doi.org/10.5281/zenodo.24708281
 
-The accompanying article is under review at *Neurocritical Care*.
+The accompanying article is under review at *Neurocritical Care*. The DOI above always resolves to the latest version.
+
+## Version history
+
+- **1.0.2** (December 2026): ages above 90 years are used as 90, with an on-screen note, as in model development. The CENTER-TBI performance figures shown with the results were updated after the same age and laboratory truncation rules were applied to the validation cohort. The Additional file 8 workbook applies the same rules in its prediction template, and the penalty (λ) listed for the 14-day AJOU-Base models now matches the final refitted models; coefficients are unchanged. The regression test also checks both truncation rules.
+- **1.0.1** (December 2026): license, Zenodo metadata and citation file added.
+- **1.0** (December 2026): first release.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24708281.svg)](https://doi.org/10.5281/zenodo.24708281)
 

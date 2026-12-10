@@ -1,4 +1,5 @@
 /* AJOU TBI model engine: pure functions, no DOM. */
+const AGE_MAX = 90; /* ages above 90 are used as 90, as in model development and validation */
 const PRED_OF = t => {
   if (t === "Age") return "age";
   if (t === "arr_GCS_derived") return "gcs";
@@ -25,7 +26,7 @@ const basis = (sp, x) => {
   return sp.a.map(a => a[4 * k] + a[4 * k + 1] * d + a[4 * k + 2] * d * d + a[4 * k + 3] * d * d * d);
 };
 const xval = (t, v, mod, cache) => {
-  if (t === "Age") return v.age;
+  if (t === "Age") return Math.min(v.age, AGE_MAX);
   if (t === "arr_GCS_derived") return v.gcs;
   if (t.startsWith("arr_status")) return v.loc === t.slice(10) ? 1 : 0;
   if (t.startsWith("InjuryHx.InjCause")) return v.cause === t.slice(17) ? 1 : 0;
@@ -47,6 +48,7 @@ const predict = (mod, v) => {
   const clipped = Object.entries(mod.spl)
     .filter(([lab, sp]) => required(mod).includes(lab) && (v[lab] < sp.L || v[lab] > sp.U))
     .map(([lab, sp]) => ({ lab, from: v[lab], to: Math.min(Math.max(v[lab], sp.L), sp.U) }));
+  if (required(mod).includes("age") && v.age > AGE_MAX) clipped.unshift({ lab: "age", from: v.age, to: AGE_MAX });
   return { lp, p: 1 / (1 + Math.exp(-lp)), clipped };
 };
-if (typeof module !== "undefined") module.exports = { PRED_OF, required, basis, predict };
+if (typeof module !== "undefined") module.exports = { AGE_MAX, PRED_OF, required, basis, predict };
